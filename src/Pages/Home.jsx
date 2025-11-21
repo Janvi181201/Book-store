@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Container, Row, Col, Card, Button, Form, Modal } from "react-bootstrap";
-import '../App.css'
+import "../App.css";
 
 const Home = () => {
   const sampleBooks = [
@@ -97,7 +97,8 @@ const Home = () => {
     image: "",
   });
 
-  // Load from localStorage or default sample books
+  // Load books from localStorage OR load sampleBooks if empty
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => {
     const savedBooks = JSON.parse(localStorage.getItem("books"));
     if (savedBooks && savedBooks.length > 0) {
@@ -108,7 +109,7 @@ const Home = () => {
     }
   }, []);
 
-  // Save to localStorage whenever books change
+  // Update localStorage whenever book list changes
   useEffect(() => {
     localStorage.setItem("books", JSON.stringify(books));
   }, [books]);
@@ -138,15 +139,15 @@ const Home = () => {
 
   const handleSave = () => {
     if (!formData.title || !formData.author || !formData.price) {
-      alert("Please fill in all required fields!");
+      alert("Please fill all required fields!");
       return;
     }
 
     if (editingBook) {
-      const updated = books.map((b) =>
+      const updatedBooks = books.map((b) =>
         b.id === editingBook.id ? { ...b, ...formData } : b
       );
-      setBooks(updated);
+      setBooks(updatedBooks);
     } else {
       const newBook = { id: Date.now(), ...formData };
       setBooks([...books, newBook]);
@@ -163,7 +164,7 @@ const Home = () => {
 
   return (
     <Container className="mt-4">
-      <h2 className="text-center mb-4"> Bookstore Inventory</h2>
+      <h2 className="text-center mb-4">📚 Bookstore Inventory</h2>
 
       <div className="text-center mb-3">
         <Button variant="primary" onClick={() => handleShowModal()}>
@@ -184,16 +185,18 @@ const Home = () => {
                     book.image ||
                     "https://via.placeholder.com/200x250?text=No+Image"
                   }
-                  alt={book.title}
                   style={{ height: "250px", objectFit: "cover" }}
                 />
+
                 <Card.Body>
                   <Card.Title>{book.title}</Card.Title>
+
                   <Card.Text>
                     <strong>Author:</strong> {book.author} <br />
                     <strong>Price:</strong> ₹{book.price} <br />
                     <strong>Stock:</strong> {book.stock}
                   </Card.Text>
+
                   <div className="d-flex justify-content-between">
                     <Button
                       variant="warning"
@@ -202,6 +205,7 @@ const Home = () => {
                     >
                       Edit
                     </Button>
+
                     <Button
                       variant="danger"
                       size="sm"
@@ -217,10 +221,12 @@ const Home = () => {
         )}
       </Row>
 
+      {/* Modal */}
       <Modal show={showModal} onHide={() => setShowModal(false)} centered>
         <Modal.Header closeButton>
           <Modal.Title>{editingBook ? "Edit Book" : "Add Book"}</Modal.Title>
         </Modal.Header>
+
         <Modal.Body>
           <Form>
             <Form.Group className="mb-2">
@@ -233,6 +239,7 @@ const Home = () => {
                 }
               />
             </Form.Group>
+
             <Form.Group className="mb-2">
               <Form.Label>Author</Form.Label>
               <Form.Control
@@ -243,6 +250,7 @@ const Home = () => {
                 }
               />
             </Form.Group>
+
             <Form.Group className="mb-2">
               <Form.Label>Price (₹)</Form.Label>
               <Form.Control
@@ -253,6 +261,7 @@ const Home = () => {
                 }
               />
             </Form.Group>
+
             <Form.Group className="mb-2">
               <Form.Label>Stock</Form.Label>
               <Form.Control
@@ -263,6 +272,7 @@ const Home = () => {
                 }
               />
             </Form.Group>
+
             <Form.Group className="mb-2">
               <Form.Label>Image URL</Form.Label>
               <Form.Control
@@ -275,6 +285,7 @@ const Home = () => {
             </Form.Group>
           </Form>
         </Modal.Body>
+
         <Modal.Footer>
           <Button variant="secondary" onClick={() => setShowModal(false)}>
             Cancel
