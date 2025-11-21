@@ -1,38 +1,122 @@
-.App {
-  text-align: center;
+/* ---------- Global Styles ---------- */
+body {
+  background-color: #f4f8fb;
+  font-family: "Poppins", sans-serif;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+/* ---------- Header ---------- */
+h2 {
+  font-weight: 600;
+  color: #004080;
+  letter-spacing: 1px;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+/* ---------- Buttons ---------- */
+button.btn-primary {
+  background: linear-gradient(45deg, #0078d4, #00aaff);
+  border: none;
+  transition: 0.3s ease;
+}
+button.btn-primary:hover {
+  background: linear-gradient(45deg, #005fa3, #0088cc);
+  transform: translateY(-2px);
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+button.btn-warning {
+  background-color: #ffc107;
+  color: #000;
+  border: none;
+  transition: 0.3s ease;
+}
+button.btn-warning:hover {
+  background-color: #e0a800;
+  color: #fff;
+}
+
+button.btn-danger {
+  background-color: #dc3545;
+  border: none;
+  transition: 0.3s ease;
+}
+button.btn-danger:hover {
+  background-color: #c82333;
+}
+
+/* ---------- Cards ---------- */
+.card {
+  border: none;
+  border-radius: 10px;
+  transition: 0.3s ease;
+  background-color: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+.card-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #003366;
+}
+
+.card-text {
+  font-size: 0.9rem;
+  color: #444;
+}
+
+.card img {
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+}
+
+/* ---------- Modal ---------- */
+.modal-content {
+  border-radius: 12px;
+}
+
+.modal-header {
+  background-color: #0078d4;
   color: white;
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
 }
 
-.App-link {
-  color: #61dafb;
+.modal-title {
+  font-weight: 600;
+  letter-spacing: 0.5px;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.modal-footer button {
+  border-radius: 6px;
+  font-weight: 500;
+}
+
+/* ---------- Form Styles ---------- */
+form label {
+  font-weight: 500;
+  color: #003366;
+}
+
+form input {
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  transition: 0.2s ease;
+}
+
+form input:focus {
+  border-color: #0078d4;
+  box-shadow: 0 0 0 0.2rem rgba(0, 120, 212, 0.25);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  .card {
+    margin-bottom: 20px;
   }
-  to {
-    transform: rotate(360deg);
+  h2 {
+    font-size: 1.6rem;
   }
 }
